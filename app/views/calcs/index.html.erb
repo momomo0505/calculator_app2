@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>いろいろ計算機</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+   <%= stylesheet_link_tag "calc", :media => "all" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+  <%= yield %>
+
+
+<header>
+<div class='header_menu'>
+  <h2>いろいろ計算器</h2>
+<ul>
+  <li><a href="#wind"><img src="/assets/IMG_0293.JPG" width="50" height="50" alt="風"></a></li>
+  <li><a href="#heat"><img src="/assets/IMG_0290.JPG" width="50" height="50" alt="加熱"></a></li>
+  <li><a href="#cold"><img src="/assets/IMG_0291.JPG" width="50" height="50" alt="冷却"></a></li>
+  <li><a href="#humidity"><img src="/assets/IMG_0292.JPG" width="50" height="50" alt="加湿・除湿"></a></li>
+  <li><a href="#electric"><img src="/assets/IMG_0294.JPG" width="50" height="50" alt="電気"></a></li>
+  <li><a href="#light"><img src="/assets/IMG_0295.JPG" width="50" height="50" alt="光"></a></li>
+  <li><a href="#poison"><img src="/assets/IMG_0000.JPG" width="50" height="50" alt="有機溶剤"></a></li>
+</ul>
+</header>
+
+
+
+
+ <% @calcs.each do |calcs| %>
+  <div class="calc">
+    <div class="memo">
+  <%= calcs.memo %>
+    </div>
+  </div>
+ <% end %> 
+
+
+<%= form_tag(calculator_calculate_path) do %>
+  <%= text_field_tag :expression, params[:expression] %>
+  <%= submit_tag '＝' %>
+
+<% if @result %>
+  <%= @result %>
+<% end %>
+<% end %>
+</div>
+<%= @calc %>
+<br>
+
+<div class='wind'>
+ <h2 id="wind"> 風</h2>
+  <div class='air_flow'>
+  <h3>●風量</h3> 
+  <h5>平均風速(m/s)　×　縦(m)　×　横(m)　×　秒→分</h5>
+<form oninput="op1.value = Math.round((Number(a.value) * Number(b.value) * Number(c.value) * 60 * 10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="平均風速(m/s)">
+  ×
+  <input type="number" name="b" id="b" value="" size="5" placeholder="縦(m)">
+  ×
+  <input type="number" name="c" id="c" value="" size="5" placeholder="横(m)">
+  ×
+  60
+  ＝ <b><output name="op1" for="a b c">0</output> m3/min</b>
+</form>
+ </div>
+
+ <br>
+
+  <div class='air_kanki'>
+   <h3>●換気風量</h3> 
+  <h5>室内w(m)　×　室内l(m)　×　室内h(m)　×　1時間あたりの換気回数(回)</h5>
+<form oninput="op1.value = Math.round((Number(a.value) * Number(b.value) * Number(c.value) * Number(d.value) / 60 * 10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="室内w(m)">
+  ×
+  <input type="number" name="b" id="b" value="" size="5" placeholder="室内l(m)">
+  ×
+  <input type="number" name="c" id="c" value="" size="5" placeholder="室内h(m)">
+  ×
+  <input type="number" name="d" id="d" value="" size="5" placeholder="1時間あたりの換気回数(回)">
+  ÷
+  60
+  ＝ <b><output name="op1" for="a b c d">0</output> m3/min</b>
+</form>
+ </div>
+
+<br>
+  <div class='fan_puri'>
+    <h3>●ファンプーリーサイズ選定</h3> 
+  <h5>モータープーリーサイズ　÷　モータ回転数(rpm)　÷　ファン回転数(rpm)</h5>
+<form oninput="op1.value = Math.round((Number(a.value) / (Number(b.value) / Number(c.value)) * 10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="モータプーリーサイズ">
+  ÷
+  <input type="number" name="b" id="b" value="" size="5" placeholder="モーター回転数(rpm)">
+  ÷
+  <input type="number" name="c" id="c" value="" size="5" placeholder="ファン回転数(rpm)">
+<br>
+<b><output name="op1" for="a b c">0</output></b>
+</form>
+ </div>
+
+<br>
+
+  <div class='motor_puri'>
+    <h3>●モータープーリーサイズ選定</h3> 
+  <h5>ファンプーリーサイズ　÷　モータ回転数(rpm)　÷　ファン回転数(rpm)</h5>
+<form oninput="op1.value = Math.round((Number(a.value) / (Number(b.value) / Number(c.value)) * 10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="ファンプーリーサイズ">
+  ÷
+  <input type="number" name="b" id="b" value="" size="5" placeholder="モーター回転数(rpm)">
+  ÷
+  <input type="number" name="c" id="c" value="" size="5" placeholder="ファン回転数(rpm)">
+<br>
+<b><output name="op1" for="a b c">0</output></b>
+</form>
+ </div>
+</div>
+
+<br>
+
+<div class='heat'>
+  <h2 id="heat">加熱</h2>
+<div class='warming'>
+  <h3>●加温熱量</h3>
+    <h5>風量(m3/min) 　×　比重(kg/m3)　×　空燃比熱(kcal/kg℃)　×　増加温度(℃)</h5>
+<form oninput="op1.value = Math.round((Number(a.value) * 1.2 * 0.24 * Number(b.value) * 10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="風量(m3/min)">
+  ×
+  1.2
+  ×
+  0.24
+  ×
+  <input type="number" name="b" id="b" value="風量(m3/min)" size="5" placeholder="増加温度(℃)">
+  ＝ <b><output name="op1" for="a b">0</output> kcal/h</b>
+</form>
+ </div>
+
+<br>
+
+  <div class='lpg'>
+  <h3>●バーナー熱量(プロパンLPG)</h3>
+    <h5>ガス消費量(m3/min)　×　分→時　×　24000</h5>
+<form oninput="op1.value = Math.round((Number(a.value) * 60 * 24000 *10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="ガス消費量(m3/min)">
+  ×
+  60
+  ×
+  24000
+  ＝ <b><output name="op1" for="a">0</output> Kcal/h</b>
+</form>
+ <h5>ガス消費量(m3/h)　×　24000</h5>
+<form oninput="op2.value = Math.round((Number(b.value) * 24000 *10) / 10);">
+    <input type="number" name="b" id="b" value="" size="5" placeholder="ガス消費量(m3/h)">
+  ×
+  24000
+  ＝ <b><output name="op2" for="b">0</output> Kcal/h</b>
+  </form>
+ </div>
+ <br>
+   <div class='13A'>
+  <h3>●バーナー熱量(都市ガス13A)</h3>
+    <h5>ガス消費量(m3/min)　×　分→時　×　11000</h5>
+<form oninput="op3.value = Math.round((Number(c.value) * 60 * 11000 *10) / 10);">
+  <input type="number" name="c" id="c" value="" size="5" placeholder="ガス消費量(m3/min)">
+  ×
+  60
+  ×
+  11000
+  ＝ <b><output name="op3" for="c">0</output> Kcal/h</b>
+</form>
+
+ <h5>ガス消費量(m3/h)　×　11000</h5>
+<form oninput="op4.value = Math.round((Number(d.value) * 11000 *10) / 10);">
+    <input type="number" name="d" id="d" value="" size="5" placeholder="ガス消費量(m3/h)">
+  ×
+  11000
+  ＝ <b><output name="op4" for="d">0</output> Kcal/h</b>
+  </form>
+ </div>
+
+ <br>
+
+<div class='gr'>
+  <h3>●灯油消費量</h3>
+    <h5>ガロン数(gal)　×　3.78　→　分あたり</h5>
+<form oninput="op1.value = Math.round(Number(a.value) * 3.78 * (Number(b.value)/ 60));">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="ノズルサイズ(gal)">
+  ×
+  3.78
+  <br>
+  <input type="number" name="b" id="b" value="" size="5" placeholder="分(min)">
+  
+  ＝ <b><output name="op1" for="a b">0</output> ℓ</b>
+ </form>
+ </div>
+
+ <br>
+
+ <div class='gas'>
+  <h3>●ガス消費量</h3>
+    <h5>ファン風量の1/4(m3/min)　×　比重(kg/m3)　×　空燃比熱(kcal/kg℃)　×　60　×　(PV値(℃)　-　SV値(℃))　×　(60　÷　目標到達時間(分))</h5>
+<form oninput="op1.value = Math.round(Number(a.value) * 1.2 * 0.24 * 60 * (Number(b.value) - Number(c.value)) * (60 / Number(d.value))) ;op2.value = op1.value / 24000  ;op3.value = op2.value * (30 / 60) ;op4.value = op1.value / 11000 ;op5.value = op4.value * (30 / 60)">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="ファン風量の1/4(m3/min)">
+  ×
+ 1.2
+  ×
+ 0.24
+  ×
+ 60
+  ×(
+ <input type="number" name="b" id="b" value="" size="5" placeholder="PV値(℃)">
+  -
+ <input type="number" name="c" id="c" value="" size="5" placeholder="SV値(℃)">
+  )×(
+ 60
+  ÷
+ <input type="number" name="d" id="d" value="" size="5" placeholder="目標到達時間(分)">
+  )
+  <br>
+  目標時間で温度到達させるための熱量 <b><output name="op1" for="a b c d">0</output>lcal/h</b>
+  <br>
+  1時間あたりのガス量(LPG) <b><output name="op2" for="op1 a b c d">0</output>m3</b>
+    <br>
+  1時間あたりのガス使用量(LPG) <b><output name="op3" for="op2 a b c d">0</output>m3 ※30分高燃焼、30分温度キープとする</b>
+    <br>
+  1時間あたりのガス量(13A) <b><output name="op4" for="op1 a b c d">0</output>m3</b>
+    <br>
+    1時間あたりのガス使用量(13A) <b><output name="op5" for="op3 a b c d">0</output>m3 ※30分高燃焼、30分温度キープとする</b>
+ </form>
+ </div>
+
+</div>
+
+ <br>
+
+<div class='cold'>
+  <h2 id="cold">冷却</h2>
+<div class='cooling'>
+  <h3>●冷却熱量</h3>
+    <h5>風量(m3/min)　×　比重(kg/m3)　×　比エンタルピ差(kcal/kg)　×　分→時</h5>
+<form oninput="op1.value = Math.round((Number(a.value) * 1.2 * Number(b.value) * 60 *10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="風量(m3/min)">
+  ×
+  1.2
+  ×
+  <input type="number" name="b" id="b" value="" size="5" placeholder="比エンタルピ差(kcal/kg)">
+  ×
+  60
+  ＝ <b><output name="op1" for="a b">0</output> kcal/h</b>
+</form>
+ </div>
+ </div>
+
+ <br>
+
+ <div class='humidity'>
+  <h2 id="humidity">加湿・除湿</h2>
+<div class='humidification'>
+  <h3>●加湿量</h3>
+    <h5>風量(m3/min)　×　比重(kg/m3)　×　絶対湿度差(kg/kg')　×　分→時</h5>
+<form oninput="op1.value = Math.round((Number(a.value) * 1.2 * Number(b.value) * 60 * 10) / 10);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="風量(m3/min)">
+  ×
+  1.2
+  ×
+  <input type="number" name="b" id="b" value="" size="5" placeholder="絶対湿度差(kg/kg')">
+  ×
+  60
+  ＝ <b><output name="op1" for="a b">0</output> kg/h</b>
+    <br>
+  <b><output name="op22" for="c d">0</output> 1時間あたりのガス消費量(m3)</b>
+</form>
+ </div>
+ 
+ <br>
+
+ <h5>※気温 -10〜50℃、大気圧 101.325Kpaとする</h5>
+<form oninput="op22.value = 6.1078 * 10 **(7.5 * Number(c.value) / (Number(c.value) + 237.3)) ;op23.value = 217 * Number(op22.value) / (Number(c.value)+273.15) ;">
+  <input type="number" name="c" id="c" value="" size="5" placeholder="乾球温度(℃)">
+  <input type="number" name="d" id="d" value="" size="5" placeholder="相対湿度(%)">
+  <br>
+  <b><output name="op22" for="c d">0</output> 飽和水蒸気圧(hPa)</b>
+  <br>
+  <b><output name="op23" for="c d">0</output> 飽和水蒸気量(g/m3)</b>
+  <br>
+  <b><output name="op24" for="c d">0</output> 絶対湿度(g/m3)</b>
+  <br>
+  <b><output name="op25" for="c d">0</output> 露点温度(℃)</b>
+</form>
+
+<div class="graf">
+  <h3>●空気線図</h3>
+  <img src="https://akisho-workshop.com/wp-content/uploads/2022/07/%E7%A9%BA%E6%B0%97%E7%B7%9A%E5%9B%B3.jpg" />
+</div>
+</div>
+<br>
+
+ <div class='electric'>
+  <h2 id="electric">電気</h2>
+  <div class='defu'>
+  <h3>●ヒーター電力(冷房除湿)</h3>
+    <h5>風量(m3/min)　×　比重(kg/m3)　×　空燃比熱(kcal/kg℃)　×　温度差(℃)　×　分→時　÷　電力換算(kcal/h→kw)</h5>
+<form oninput="op1.value = Math.floor(Number(a.value) * 1.2 * 0.24 * Number(b.value) * 60 / 860 * 100) / 100;">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="風量(m3/min)">
+  ×
+  1.2
+  ×
+  0.24
+  ×
+  <input type="number" name="b" id="b" value="" size="5" placeholder="温度差(℃)">
+  ×
+  60
+  ÷
+  860
+  ＝ <b><output name="op1" for="a b">0</output> kw</b>
+</form>
+ </div>
+
+ <br>
+
+   <div class='ep'>
+  <h3>●電力消費量</h3>
+    <h5>給気(kw)　＋　排気(kw)　＋　熱源(kw)　＋　照明(kw)→　分あたり</h5>
+<form oninput="op1.value = Math.floor(Number(a.value) + Number(b.value) + Number(c.value) + Number(d.value)) * (Number(e.value)/ 60);">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="給気(kw)">
+  +
+  <input type="number" name="b" id="b" value="" size="5" placeholder="排気(kw)">
+  +
+  <input type="number" name="c" id="c" value="" size="5" placeholder="熱源(kw)">
+  +
+  <input type="number" name="d" id="d" value="" size="5" placeholder="照明(kw)">
+  <br>
+  <input type="number" name="e" id="e" value="" size="5" placeholder="分(min)">
+  
+  ＝ <b><output name="op1" for="a b c d e">0</output> kw</b>
+</form>
+ </div>
+
+ <br>
+ 
+<div class="breaker">
+  <h3>●ブレーカ選定</h3>
+  <h5>※電動機中最大のモータ容量(kw)、および給気・排気モータ容量(kw)の合計を求め下記表からブレーカ容量を選定してください(例：給気11kw×3台、15kw×3台だと400A)</h5>
+<form oninput="op1.value = (Number(a.value) * Number(b.value)); op2.value = (Number(c.value) * Number(d.value)); op3.value = (Number(op1.value) + Number(op2.value)) ;">
+  <input type="number" name="a" id="a" value="" size="3" placeholder="給気モータ容量(kw)">
+  ×
+  <input type="number" name="b" id="b" value="" size="3" placeholder="台">
+  
+  <br>
+  <input type="number" name="c" id="c" value="" size="3" placeholder="排気モータ容量(kw)">
+  ×
+  <input type="number" name="d" id="d" value="" size="3" placeholder="台">
+
+  <br>
+  <input type="number" name="op1" id="op1" value="" size="3" placeholder="給気合計(kw)">
+  +
+  <input type="number" name="op2" id="op2" value="" size="3" placeholder="排気合計(kw)">
+
+   <br>
+  <b><output name="op3" for="op1 op2">0</output>kw(給気・排気合計)</b>
+</form>
+
+  <img src="/assets/0002.JPG">
+</div>
+</div>
+
+ <br>
+
+ <div class='poison'>
+  <h2 id="poison">有機溶剤</h2>
+  <div class='kishi'>
+  <h3>●キシレン濃度</h3>
+    <h5>22.4　×　排出溶剤量(kg/h)　×　10(6)　÷　(排ガス量(Nm3/h)　×　分子量(106))</h5>
+    <h5>※排出溶剤量とは溶剤(キシレン)含有量×溶剤付着率で求める。不明な場合は使用量とする。</h5>
+<form oninput="op1.value = (Math.round(Number(a.value) * 22.4 * 10**6) / (Number(b.value) * 106) * 10) / 10;">
+  <input type="number" name="a" id="a" value="" size="5" placeholder="排出量or使用量(kg/h)">
+  <input type="number" name="b" id="b" value="" size="5" placeholder="排ガス量(Nm3/h)">
+   <b><output name="op1" for="a b">0</output> ppm</b>
+</form>
+ </div>
+
+ <br>
+
+   <div class='toru'>
+  <h3>●トルエン濃度</h3>
+    <h5>22.4　×　排出溶剤量(kg/h)　×　10(6)　÷　(排ガス量(Nm3/h)　×　分子量(92))</h5>
+    <h5>※排出溶剤量とは溶剤(トルエン)含有量×溶剤付着率で求める。不明な場合は使用量とする。</h5>
+<form oninput="op2.value = (Math.round(Number(c.value) * 22.4 * 10**6) / (Number(d.value) * 92) * 10) / 10;">
+  <input type="number" name="c" id="c" value="" size="5" placeholder="排出量or使用量(kg/h)">
+  <input type="number" name="d" id="d" value="" size="5" placeholder="排ガス量(Nm3/h)">
+   <b><output name="op2" for="c d">0</output> ppm</b>
+</form>
+ </div>
+ </div>
+
+<br>
+
+    <div class="footer">
+       <p class="copyright">Copyright © いろいろ計算機 All rights reserved.</p>
+    </div>
+
+
+  </body>
+</html>

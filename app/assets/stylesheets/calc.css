@@ -1,0 +1,106 @@
+/* メイン */
+
+
+
+.wind {
+  background-color: #f1f7fc;
+  padding: 8px;
+}
+
+.heat {
+  background-color: #fce1df;
+  padding: 8px;
+}
+
+.cold {
+  background-color: #ececfa;
+  padding: 8px;
+}
+
+.humidity {
+  background-color: #e2d3ff;
+  padding: 8px;
+}
+
+.electric {
+  background-color: #f2ffcb;
+  padding: 8px;
+}
+
+.poison {
+  background-color: #dedede;
+  padding: 8px;
+}
+
+.breaker {
+  width: 100%;
+}
+
+.header_menu {
+  display: flex;
+}
+
+header {
+  height: 65px;
+  display: flex;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  z-index: 10;
+  background: -moz-linear-gradient(top, #000000, transparent);
+  background: -webkit-linear-gradient(top, #000000, transparent);
+  background: linear-gradient(to bottom, #ffffff, transparent);
+  justify-content: center;
+}
+
+ul {
+  display: flex;
+  justify-content: center;
+
+}
+
+li {
+  list-style: none;
+  margin: 0 5px;
+}
+
+
+
+
+.graf {/*親div*/
+  position: relative;/*相対配置*/
+  }
+
+.point p1 {
+  position: absolute;/*絶対配置*/
+  color: rgb(107, 0, 247);
+  top: 500px;
+  left: 620px;
+  }
+
+.point p2 {
+    position: absolute;/*絶対配置*/
+    color: rgb(123, 180, 250);
+    top: 500px;
+    left: 600px;
+    }
+
+
+.example img {
+  width: 100%;
+  }
+
+/* フッター */
+.footer {
+  background-color: #575b5e;
+  padding: 5px 0;
+}
+.copyright {
+  text-align: center;
+  color: #031822;
+  font-size: 10px;
+}
